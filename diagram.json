@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "author": "Proyecto de alerta temprana ante inundaciones",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 20,
+      "left": 50,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "nivel",
+      "top": -225,
+      "left": -390,
+      "attrs": {
+        "distance": "120"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "lluvia",
+      "top": -35,
+      "left": -420,
+      "attrs": {
+        "value": "300"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "suelo",
+      "top": 160,
+      "left": -420,
+      "attrs": {
+        "value": "500"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -180,
+      "left": 305,
+      "attrs": {
+        "temperature": "26",
+        "humidity": "75"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "verde",
+      "top": 195,
+      "left": 370,
+      "attrs": {
+        "color": "green",
+        "label": "NORMAL"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "amarillo",
+      "top": 260,
+      "left": 370,
+      "attrs": {
+        "color": "yellow",
+        "label": "VIGILANCIA"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "rojo",
+      "top": 325,
+      "left": 370,
+      "attrs": {
+        "color": "red",
+        "label": "ALERTA"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rverde",
+      "top": 195,
+      "left": 300,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "ramarillo",
+      "top": 260,
+      "left": 300,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rrojo",
+      "top": 325,
+      "left": 300,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 335,
+      "left": 480,
+      "attrs": {
+        "mode": "smooth",
+        "volume": "0.25"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_nivel",
+      "top": -268,
+      "left": -400,
+      "attrs": {
+        "text": "1. NIVEL (HC-SR04)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_lluvia",
+      "top": -75,
+      "left": -445,
+      "attrs": {
+        "text": "2. LLUVIA (POT - PROXY)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_suelo",
+      "top": 130,
+      "left": -445,
+      "attrs": {
+        "text": "3. SUELO (POT - PROXY)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_dht",
+      "top": -216,
+      "left": 305,
+      "attrs": {
+        "text": "4. DHT22"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "caudal",
+      "top": 200,
+      "left": -390,
+      "attrs": {
+        "value": "580"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "compuerta",
+      "top": 80,
+      "left": 320,
+      "attrs": {
+        "horn": "single"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_caudal",
+      "top": 170,
+      "left": -435,
+      "attrs": {
+        "text": "5. CAUDAL (POT - PROXY)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_servo",
+      "top": 48,
+      "left": 290,
+      "attrs": {
+        "text": "SERVO / COMPUERTA"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "nivel:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "nivel:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "nivel:TRIG",
+      "esp:16",
+      "orange",
+      []
+    ],
+    [
+      "nivel:ECHO",
+      "esp:18",
+      "blue",
+      []
+    ],
+    [
+      "lluvia:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "lluvia:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lluvia:SIG",
+      "esp:34",
+      "green",
+      []
+    ],
+    [
+      "suelo:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "suelo:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "suelo:SIG",
+      "esp:35",
+      "purple",
+      []
+    ],
+    [
+      "dht:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "dht:SDA",
+      "esp:15",
+      "green",
+      []
+    ],
+    [
+      "esp:19",
+      "rverde:1",
+      "green",
+      []
+    ],
+    [
+      "rverde:2",
+      "verde:A",
+      "green",
+      []
+    ],
+    [
+      "verde:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:23",
+      "ramarillo:1",
+      "yellow",
+      []
+    ],
+    [
+      "ramarillo:2",
+      "amarillo:A",
+      "yellow",
+      []
+    ],
+    [
+      "amarillo:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:2",
+      "rrojo:1",
+      "red",
+      []
+    ],
+    [
+      "rrojo:2",
+      "rojo:A",
+      "red",
+      []
+    ],
+    [
+      "rojo:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "buzzer:1",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "buzzer:2",
+      "esp:25",
+      "orange",
+      []
+    ],
+    [
+      "caudal:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "caudal:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "caudal:SIG",
+      "esp:32",
+      "purple",
+      []
+    ],
+    [
+      "compuerta:V+",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "compuerta:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "compuerta:PWM",
+      "esp:21",
+      "orange",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
