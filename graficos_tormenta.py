@@ -72,39 +72,118 @@ fig1.savefig("grafico1_lluvia_vs_nivel.png", dpi=150)
 # Vigilancia -> Alerta -> Crítico.
 EPISODIO = 84
 
-ep = df[df["Episodio"] == EPISODIO].sort_values("Minuto_sim").reset_index(drop=True)
+ep = (
+    df[df["Episodio"] == EPISODIO]
+    .sort_values("Minuto_sim")
+    .reset_index(drop=True)
+)
 
 fig2, ax2 = plt.subplots(figsize=(12, 6))
 
 # Franjas verticales: tramos consecutivos con el mismo estado
 inicio = 0
+
 for i in range(1, len(ep) + 1):
+
     if i == len(ep) or ep.loc[i, "Estado"] != ep.loc[inicio, "Estado"]:
+
         x0 = ep.loc[inicio, "Minuto_sim"]
-        x1 = ep.loc[i, "Minuto_sim"] if i < len(ep) else ep.loc[i - 1, "Minuto_sim"]
-        ax2.axvspan(x0, x1, color=COLORES[ep.loc[inicio, "Estado"]],
-                    alpha=0.25, zorder=0, lw=0)
+
+        if i < len(ep):
+            x1 = ep.loc[i, "Minuto_sim"]
+        else:
+            x1 = ep.loc[i - 1, "Minuto_sim"]
+
+        ax2.axvspan(
+            x0,
+            x1,
+            color=COLORES[ep.loc[inicio, "Estado"]],
+            alpha=0.25,
+            zorder=0,
+            lw=0,
+        )
+
         inicio = i
 
 # Curvas de nivel de agua y lluvia
-ax2.plot(ep["Minuto_sim"], ep["Nivel_pct"], color="#1f3b73",
-         linewidth=2.4, zorder=3)
-ax2.plot(ep["Minuto_sim"], ep["Lluvia_pct"], color="#1f77b4",
-         linewidth=1.2, linestyle="--", alpha=0.85, zorder=2)
+ax2.plot(
+    ep["Minuto_sim"],
+    ep["Nivel_pct"],
+    color="#1f3b73",
+    linewidth=2.4,
+    zorder=3,
+)
+
+ax2.plot(
+    ep["Minuto_sim"],
+    ep["Lluvia_pct"],
+    color="#1f77b4",
+    linewidth=1.2,
+    linestyle="--",
+    alpha=0.85,
+    zorder=2,
+)
 
 ax2.set_xlabel("Minuto de simulación")
 ax2.set_ylabel("Porcentaje (%)")
 ax2.set_title(f"Evolución de la tormenta - Episodio {EPISODIO}")
-ax2.set_xlim(ep["Minuto_sim"].min(), ep["Minuto_sim"].max())
+
+ax2.set_xlim(
+    ep["Minuto_sim"].min(),
+    ep["Minuto_sim"].max()
+)
+
+# ========= MODIFICACIÓN =========
+# Mostrar marcas cada 5 minutos
+ax2.set_xticks(
+    np.arange(
+        ep["Minuto_sim"].min(),
+        ep["Minuto_sim"].max() + 5,
+        5
+    )
+)
+
+# Opcional: rotar etiquetas si se superponen
+plt.setp(ax2.get_xticklabels(), rotation=45)
+# ================================
+
 ax2.set_ylim(0, 105)
 ax2.grid(alpha=0.25)
 
-estados_presentes = [e for e in ORDEN if e in set(ep["Estado"])]
+estados_presentes = [
+    e for e in ORDEN
+    if e in set(ep["Estado"])
+]
+
 leyenda = [
-    Line2D([0], [0], color="#1f3b73", lw=2.4, label="Nivel de agua (%)"),
-    Line2D([0], [0], color="#1f77b4", lw=1.2, ls="--", label="Lluvia (%)"),
-] + [Patch(facecolor=COLORES[e], alpha=0.4, label=e) for e in estados_presentes]
-ax2.legend(handles=leyenda, loc="lower right", ncol=2, framealpha=0.95)
+    Line2D(
+        [0], [0],
+        color="#1f3b73",
+        lw=2.4,
+        label="Nivel de agua (%)"
+    ),
+    Line2D(
+        [0], [0],
+        color="#1f77b4",
+        lw=1.2,
+        ls="--",
+        label="Lluvia (%)"
+    ),
+] + [
+    Patch(
+        facecolor=COLORES[e],
+        alpha=0.4,
+        label=e
+    )
+    for e in estados_presentes
+]
+
+ax2.legend(
+    handles=leyenda,
+    loc="lower right",
+    ncol=2,
+    framealpha=0.95
+)
 
 fig2.tight_layout()
 fig2.savefig("grafico2_evolucion_tormenta.png", dpi=150)
